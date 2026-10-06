@@ -53,6 +53,8 @@ For the MCP lesson:
 
 ```bash
 npm ci
+podman pull ghcr.io/zesun33/verilog:v0.2.0
+podman pull ghcr.io/zesun33/asic:v0.2.0
 npm run mcp
 ```
 

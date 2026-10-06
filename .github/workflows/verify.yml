@@ -13,6 +13,10 @@ jobs:
           node-version: "22"
           cache: npm
       - run: npm ci
+      - name: Pull EDA images before timed tool calls
+        run: |
+          docker pull ghcr.io/zesun33/verilog:v0.2.0
+          docker pull ghcr.io/zesun33/asic:v0.2.0
       - run: ./scripts/verify.sh
         env:
           CONTAINER_RUNTIME: docker

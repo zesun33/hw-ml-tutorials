@@ -12,7 +12,7 @@ podman pull ghcr.io/zesun33/verilog:v0.2.0
 podman pull ghcr.io/zesun33/asic:v0.2.0
 ```
 
-The ASIC image is a substantial download. No PDK is needed for this generic synthesis example. Node 20+ and npm are required. Docker users can pull the same image names with Docker and set `CONTAINER_RUNTIME=docker` on the runner.
+The ASIC image is a substantial download. Pull it before calling tools: an automatic first download can consume the tool's execution timeout. No PDK is needed for this generic synthesis example. Node 20+ and npm are required. Docker users can pull the same image names with Docker and set `CONTAINER_RUNTIME=docker` on the runner.
 
 ## 2. Understand a request
 
@@ -50,7 +50,7 @@ You should see four PASS messages and eight reports under `work/mcp/`. Toolchain
 | `04-simulation-toolchain.json` | Compiler/simulator availability       | Check runtime prerequisites before interpreting a test failure |
 | `05-simulation.json`           | `success`, `stdout`, exit diagnostics | Establish that the functional assertions ran                   |
 | `06-synthesis-toolchain.json`  | Yosys availability/version            | Identify the synthesis toolchain                               |
-| `07-latches.json`              | `hasLatches=false`                    | Check for unintended latch inference                           |
+| `07-latches.json`              | `success=true`, `hasLatches=false`    | Establish that the check ran, then inspect latch inference      |
 | `08-synthesis.json`            | `success`, cell statistics            | Confirm that generic logic was produced                        |
 
 The exact score, cell count, diagnostics, and timings depend on the tool version. The script checks behavior and positive cell count, not a fixed count copied from an earlier transcript.

@@ -100,6 +100,7 @@ await withServer("@zesun33/mcp-yosys@0.2.1", async (client) => {
     { verilog_sources: sources, top_module: "event_counter" },
     "07-latches",
   );
+  assert.equal(latch.success, true, JSON.stringify(latch));
   assert.equal(latch.hasLatches, false);
   const synth = await call(
     client,
@@ -111,7 +112,7 @@ await withServer("@zesun33/mcp-yosys@0.2.1", async (client) => {
     },
     "08-synthesis",
   );
-  assert.equal(synth.success, true);
+  assert.equal(synth.success, true, JSON.stringify(synth));
   assert((synth.cellCount ?? synth.design?.num_cells) > 0);
   console.log("PASS: no inferred latches; generic synthesis returns cells");
 });

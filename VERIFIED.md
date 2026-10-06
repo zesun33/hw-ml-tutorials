@@ -18,6 +18,8 @@ Executed locally on 2026-10-06. Commands below establish the stated scopes; exer
 
 The GitHub-hosted run above tested tutorial revision `5531a2f77a2032a29bc35d341be124c3d859e33b` on 2026-10-06. It installed the client dependencies, checked both the passing and deliberately broken counter, executed the MCP workflow, and uploaded reports. It did not execute GPU benchmarks or the LIF model lesson.
 
+A [later cold-start run](https://github.com/zesun33/hw-ml-tutorials/actions/runs/37545606907) timed out while downloading the ASIC image inside tool execution. Its saved report had `success=false`; an empty latch list did not establish that analysis succeeded. The workflow now pulls both pinned images before tool calls, and the client requires a successful latch check before inspecting its result. Consult the latest Actions run for the current revision's status.
+
 ## GPU environment and raw evidence
 
 GPU checks exposed allocated host GPU 4 as CUDA-visible ordinal 0: NVIDIA RTX A5000, compute capability `sm_86`, CUDA compiler 12.5. Saved GEMM metadata includes library/runtime/driver versions, input shapes, source/binary hashes, raw launch samples, Git state, and the host-GPU snapshot. Other GPUs had active work; these results are one run, not universal performance guarantees. The raw `git_dirty: true` reflects generated, untracked tutorial result directories in the working clone; the measured CUDA source is unchanged from the recorded upstream revision and its SHA-256 was verified.

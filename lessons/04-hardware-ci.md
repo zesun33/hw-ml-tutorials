@@ -12,7 +12,7 @@ Do this before copying the workflow. The good test must pass, and the deliberate
 
 ## 2. Inspect this repository's working workflow
 
-Read [verify.yml](../.github/workflows/verify.yml). It installs the MCP client with `npm ci`, runs the functional positive/negative tests in Docker, then runs the MCP flow. The artifact contains the JSON reports and the expected negative-test log. It needs no GPU and no LLM account.
+Read [verify.yml](../.github/workflows/verify.yml). It installs the MCP client with `npm ci`, pulls the pinned Verilog and ASIC images before timed tool calls, runs the functional positive/negative tests in Docker, then runs the MCP flow. The artifact contains the JSON reports and the expected negative-test log. It needs no GPU and no LLM account.
 
 When you create your own GitHub repository, copy your RTL, testbench, and gate together. A workflow using files absent from its checkout cannot run the check.
 
