@@ -1,0 +1,26 @@
+name: Tutorial examples
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  hardware:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: ./scripts/verify.sh
+        env:
+          CONTAINER_RUNTIME: docker
+      - run: npm run mcp
+        env:
+          CONTAINER_RUNTIME: docker
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tutorial-reports
+          path: work/

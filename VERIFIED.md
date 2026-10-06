@@ -1,0 +1,25 @@
+# Executed validation
+
+Executed locally on 2026-10-06. Commands below establish the stated scopes; exercises and variations not listed remain instructions to try, not claimed completed work. See VERSIONS.md for upstream revisions.
+
+| Lesson/check                 | Executed                                                                                                                   | Result and scope                                                                                                |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| First simulation             | Published scaffold 0.1.2, `make sim`                                                                                       | PASS; generated counter checks first increment and wrap                                                         |
+| Scaffold negative case       | Change increment to 2 in isolated working copy                                                                             | Expected first-tick assertion fails; original source restored                                                   |
+| Event counter                | `./scripts/verify.sh` with Verilog image v0.2.0                                                                            | PASS; idle, accepted events, modulo-16 wrap, reset and restart; broken source fails at `EVENT_COUNT_MISMATCH`   |
+| MCP workflow                 | `npm ci`, `npm run mcp` with published pinned servers                                                                      | PASS; assignment bug detected, clean review, functional simulation, no latches, positive generic cell count     |
+| Hardware CI example          | Workflow/input paths inspected; constituent hardware and MCP commands executed locally                                     | GitHub-hosted execution pending initial publication; no green CI claim yet                                      |
+| CUDA GEMM                    | Fresh source clone; upstream verification; 17x31x23, 128x128x128, 256x256x256 cases; fresh report and recorded-data replot | All four implementations valid; scalar/rectangular/odd/square correctness suite and invalid-argument cases pass |
+| Kernel Forge                 | Fresh clone; doctor, vector-add bench/profile, naive/tiled 128-cubed matrix benchmarks                                     | All benchmark `valid` flags true; timings measured, Roofline ceilings modeled                                   |
+| LIF model                    | Exact Python snippet from lesson 7                                                                                         | PASS; pipeline latency, threshold crossing, and two refractory steps in software reference only                 |
+| OpenMP exercise              | Fresh clone; `make openmp`; hello example with one/four requested threads                                                  | Both commands run; commented parallel region remains an exercise                                                |
+| Documentation                | `python3 scripts/check_docs.py`                                                                                            | Lesson/file links resolve without special hardware                                                              |
+| Tutorial client dependencies | `npm audit --omit=dev --audit-level=high`                                                                                  | Zero reported vulnerabilities for the tutorial's installed dependency tree                                      |
+
+## GPU environment and raw evidence
+
+GPU checks exposed allocated host GPU 4 as CUDA-visible ordinal 0: NVIDIA RTX A5000, compute capability `sm_86`, CUDA compiler 12.5. Saved GEMM metadata includes library/runtime/driver versions, input shapes, source/binary hashes, raw launch samples, Git state, and the host-GPU snapshot. Other GPUs had active work; these results are one run, not universal performance guarantees. The raw `git_dirty: true` reflects generated, untracked tutorial result directories in the working clone; the measured CUDA source is unchanged from the recorded upstream revision and its SHA-256 was verified.
+
+The committed [raw GEMM sample](results/2026-10-06-rtx-a5000/results.json), [CSV summary](results/2026-10-06-rtx-a5000/summary.csv), and [chart](results/2026-10-06-rtx-a5000/comparison.png) use median CUDA-event latency, excluding allocation, CPU checks, and host transfer. FP32 cuBLAS uses pedantic math with TF32 disabled. The numerical comparison and the source hashes define the experiment; it is not full-request inference latency.
+
+MCP reports, waveforms, negative logs, and additional GPU results remain under ignored `work/` for inspection. A model test is not an RTL regression; a generic netlist is not routed area/timing; a workflow example is not silicon qualification.

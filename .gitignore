@@ -1,0 +1,8 @@
+node_modules/
+.venv/
+work/
+results/local/
+__pycache__/
+*.pyc
+*.vcd
+*.vvp
