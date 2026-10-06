@@ -38,7 +38,7 @@ npm run mcp
 CONTAINER_RUNTIME=docker npm run mcp
 ```
 
-You should see four PASS messages and eight reports under `work/mcp/`. Toolchain probes run before design operations. Read the reports rather than interpreting the client's PASS line as a complete hardware verdict.
+You should see PASS messages for review, simulation, and synthesis, plus eight reports under `work/mcp/`. Toolchain probes run before design operations. Read the reports rather than interpreting the client's PASS line as a complete hardware verdict.
 
 ## 4. Interpret the reports one by one
 
