@@ -12,7 +12,7 @@ Learn practical hardware and GPU workflows with step-by-step tutorials and runna
 
 **What to expect:** Passing functional checks, an intentional failure, JSON EDA reports, and optional GPU/model exercises.
 
-**Current scope:** Eight lessons and runnable hardware fixtures. GPU measurements require actual CUDA hardware; model exercises and recorded-data plots have narrower evidence.
+**Current scope:** Eight lessons and runnable hardware fixtures, a university resource library, a Windows setup guide, and an initial GCD course specification. The new ASIC course implementations are upcoming work; GPU measurements require actual CUDA hardware.
 
 **Start here:** [First simulation tutorial](lessons/01-first-simulation.md).
 
@@ -22,6 +22,14 @@ Learn practical hardware and GPU workflows with step-by-step tutorials and runna
 <!-- END GENERATED PROJECT GUIDE -->
 
 Build small, inspectable results with the [zesun33 portfolio](https://github.com/zesun33/personal-projects). This is a separate learning project: the tool repositories keep their own code, releases, and Git histories.
+
+## Courses and reference library
+
+The [resource library](resources/README.md) groups university labs, official tool documentation, papers, GitHub examples, videos, and community discussions by project type. It maps all 29 portfolio catalog entries to learning tracks and gives each track a first exercise. References are separate from examples we have actually executed.
+
+Our guided [university ASIC path](courses/university-asic/README.md) follows **GCD → dot-product accelerator → processor**. We implement together: explain, predict, run, inspect, and record the result. Start with the [GCD specification](courses/university-asic/01-gcd-specification.md); implementation and physical-flow experiments are upcoming work. Use the [learning log](resources/LEARNING_LOG.md) to track progress across the other subjects.
+
+**Learning on Windows?** Follow the [small-step Windows setup guide](WINDOWS.md). Start by inspecting WSL, then get the tutorial files and run the Python-only documentation check. Install the simulation/MCP runtime when we reach that lesson.
 
 ## Choose your first result
 
