@@ -57,4 +57,4 @@ Also test input idle cycles, a held response under backpressure, changed input b
 
 ## Next small step
 
-After discussing the prediction, write an independent Python reference with input-domain checks. Then decide on the working registers and FSM, create the tests, and implement RTL. Save the observed results in the [learning log](../../resources/LEARNING_LOG.md). Only after those checks pass do we move to formal properties and synthesis.
+After making your prediction, [run the reference and inspect the handshake tests](02-run-the-bench.md). Decide on your working registers and FSM, then make the first RTL attempt by hand. Save the observed results in the [learning log](../../resources/LEARNING_LOG.md). Move to formal properties and synthesis after those checks pass.

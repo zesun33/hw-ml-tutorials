@@ -1,5 +1,22 @@
 # Executed validation
 
+## University ASIC exercises
+
+Checked on 2026-12-22 with Python 3.9, Podman and Icarus Verilog 12.0 in `ghcr.io/zesun33/verilog:v0.2.0`. Commands ran from clean temporary copies of the three local teaching checkouts. The [course guide](courses/university-asic/README.md) explains the required companion paths.
+
+| Command from the tutorial root | Observed scope |
+|---|---|
+| `./scripts/verify.sh --models` | Local documentation links, GCD and RV32I subset software checks passed |
+| `./scripts/verify.sh` | GCD and retirement monitor controls passed alongside the positive and intentionally broken event counters |
+| `./scripts/verify.sh --course` | Five monitor configurations detected all 35 injected errors. GCD replay covered 362 cases at both permitted timing bounds, with maximum ages 4094 and 4096. Each INT4 variant replayed 399 transactions, the 2×2 array replayed 144 and the processor replayed 22 commits. |
+| `../cim-bit-serial-pe/scripts/verify.sh --bench` | Signed bit planes agreed with independent multiplication. Both serial and parallel monitor controls passed. |
+| `../tiny-tpu-systolic-array/scripts/verify.sh --bench` | Direct multiplication and forwarding models agreed for 2×2, 4×4 and 8×8. The 2×2 monitor controls passed. |
+| `./scripts/lab.sh LAB --rtl` for each of `gcd serial parallel array rv32` | All five interface-only starters failed at the deliberate `STUDENT_RTL_PENDING` marker. |
+
+The monitor checks replay known values from a file. Their ages and stall counts describe test traffic. The learner still supplies the first functional RTL. No student hardware, proof, synthesis or physical implementation is claimed here.
+
+## Earlier tutorial examples
+
 Executed locally on 2026-10-06. Commands below establish the stated scopes; exercises and variations not listed remain instructions to try, not claimed completed work. See VERSIONS.md for upstream revisions.
 
 | Lesson/check                 | Executed                                                                                                                   | Result and scope                                                                                                |

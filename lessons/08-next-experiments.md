@@ -8,9 +8,9 @@
 | ------------------------------------------------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | [parallel-computing-lab](https://github.com/zesun33/parallel-computing-lab)           | OpenMP exercises with commented parallel sections | Complete one parallel loop and check all output values                                   |
 | [cuda-memory-benchmark](https://github.com/zesun33/cuda-memory-benchmark)             | CUDA bandwidth exercise containing TODOs          | Implement a copy and compare every element before timing                                 |
-| [cim-bit-serial-pe](https://github.com/zesun33/cim-bit-serial-pe)                     | Architecture proposal                             | Specify signed arithmetic, precision, cycle sequence, and a reference multiply           |
+| [cim-bit-serial-pe](https://github.com/zesun33/cim-bit-serial-pe) | Signed INT4 reference and testbench | Predict the sign-plane contribution and implement the serial datapath |
 | [neuro-cim-tile](https://github.com/zesun33/neuro-cim-tile)                           | Tile/interface proposal                           | Check digital accumulation first; device modeling requires separate assumptions/evidence |
-| [tiny-tpu-systolic-array](https://github.com/zesun33/tiny-tpu-systolic-array)         | Systolic-array proposal                           | Trace a 2x2 integer multiplication before building RTL                                   |
+| [tiny-tpu-systolic-array](https://github.com/zesun33/tiny-tpu-systolic-array) | GEMM and forwarding models, 2×2 bench | Trace the last active PE, then implement the 2×2 datapath |
 | [resnet-tensorrt-bench](https://github.com/zesun33/resnet-tensorrt-bench)             | Roadmap                                           | Define the reference model, input preprocessing, dataset, and accuracy metric            |
 | [triton-flash-attention-lite](https://github.com/zesun33/triton-flash-attention-lite) | Roadmap                                           | Define attention shapes, masking, dtype, and reference tolerances                        |
 

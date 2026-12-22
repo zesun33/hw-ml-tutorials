@@ -95,7 +95,7 @@ Read `courses/university-asic/01-gcd-specification.md` in your editor, or open t
 
 Our first problem is the GCD of two positive integers. The lesson shows `48,18 → 30,18 → 12,18 → 12,6 → 6,6`, giving result `6`.
 
-Before we write the next example, predict the subtraction sequence for `35,14` and explain why a zero operand needs different handling. Then we write a Python reference, run it, and discuss the result. Follow GCD → dot product → processor at your own pace; add notes to the [learning log](resources/LEARNING_LOG.md).
+Predict the subtraction sequence for `35,14` and explain why a zero operand needs different handling. Then run `./scripts/lab.sh gcd --models` from the tutorial root inside WSL. Follow the [first executable exercise](courses/university-asic/02-run-the-bench.md) and add notes to the [learning log](resources/LEARNING_LOG.md).
 
 ## Later runtime setup
 

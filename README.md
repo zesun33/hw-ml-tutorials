@@ -4,17 +4,17 @@
 
 ## Purpose and first steps
 
-Learn practical hardware and GPU workflows with step-by-step tutorials and runnable examples.
+Learn hardware design through manual and MCP-assisted experiments.
 
 **Who it is for:** Learners and engineers who want concrete examples connecting the portfolio tools.
 
-**First task:** Run the event-counter positive and negative tests, then follow the MCP workflow lesson.
+**First task:** Predict the subtract sequence for GCD(48,18), then run the GCD model.
 
-**What to expect:** Passing functional checks, an intentional failure, JSON EDA reports, and optional GPU/model exercises.
+**What to expect:** GCD, signed dot-product, systolic array and educational RV32I exercises with separate manual and agent runs.
 
-**Current scope:** Eight lessons and runnable hardware fixtures, a university resource library, a Windows setup guide, and an initial GCD course specification. The new ASIC course implementations are upcoming work; GPU measurements require actual CUDA hardware.
+**Current scope:** The course provides models, self-checking benches, mutation tests and starter interfaces. Learners supply the RTL first.
 
-**Start here:** [First simulation tutorial](lessons/01-first-simulation.md).
+**Start here:** [University ASIC course](courses/university-asic/README.md).
 
 **Related projects:** [hw-agent-scaffold](https://github.com/zesun33/hw-agent-scaffold), [mcp-rtl-review](https://github.com/zesun33/mcp-rtl-review), [cuda-gemm-optimization](https://github.com/zesun33/cuda-gemm-optimization), [kernel-forge](https://github.com/zesun33/kernel-forge), [lif-spiking-core](https://github.com/zesun33/lif-spiking-core).
 
@@ -27,7 +27,7 @@ Build small, inspectable results with the [zesun33 portfolio](https://github.com
 
 The [resource library](resources/README.md) groups university labs, official tool documentation, papers, GitHub examples, videos, and community discussions by project type. It maps all 29 portfolio catalog entries to learning tracks and gives each track a first exercise. References are separate from examples we have actually executed.
 
-Our guided [university ASIC path](courses/university-asic/README.md) follows **GCD → dot-product accelerator → processor**. We implement together: explain, predict, run, inspect, and record the result. Start with the [GCD specification](courses/university-asic/01-gcd-specification.md); implementation and physical-flow experiments are upcoming work. Use the [learning log](resources/LEARNING_LOG.md) to track progress across the other subjects.
+Our guided [university ASIC path](courses/university-asic/README.md) follows **GCD → dot product → processor** with a signed systolic extension. Start with the [GCD prediction](courses/university-asic/01-gcd-specification.md) and [run the first reference and monitor](courses/university-asic/02-run-the-bench.md). The course provides models, intentional faults and self-checking benches. Your first RTL implementation is the exercise. Use the [learning log](resources/LEARNING_LOG.md) to compare your prediction with the first failing waveform.
 
 **Learning on Windows?** Follow the [small-step Windows setup guide](WINDOWS.md). Start by inspecting WSL, then get the tutorial files and run the Python-only documentation check. Install the simulation/MCP runtime when we reach that lesson.
 
@@ -55,7 +55,7 @@ cd hw-ml-tutorials
 ./scripts/verify.sh
 ```
 
-The final command runs the good event-counter test and checks that the broken counter fails for the intended reason. It uses Podman by default; `CONTAINER_RUNTIME=docker ./scripts/verify.sh` uses Docker. Images are pulled automatically if absent. Allow disk space and download time; the ASIC image for lesson 3 is larger than the Verilog image.
+The final command checks the GCD and RV32I teaching monitors, runs the good event-counter test and checks that the broken counter fails for the intended reason. It uses Podman by default. `CONTAINER_RUNTIME=docker ./scripts/verify.sh` uses Docker. Images are pulled automatically if absent. Use `./scripts/verify.sh --models` for the local Python-only course checks. The [course guide](courses/university-asic/README.md) explains the optional companion repositories.
 
 For the MCP lesson:
 

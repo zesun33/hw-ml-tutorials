@@ -114,7 +114,7 @@ These links and titles were collected from the [official OpenROAD video page](ht
 
 | Resource | Type | Connection |
 |---|---|---|
-| [Berkeley dot-product lab](https://eecs151.org/asic/lab3/docs/pg7-dot-product/) | Lab | Arithmetic/FSM/memory foundation for the three architecture drafts. |
+| [Berkeley dot-product lab](https://eecs151.org/asic/lab3/docs/pg7-dot-product/) | Lab | Arithmetic, control and memory background for the digital accelerator exercises. |
 | [Google TPU paper](https://arxiv.org/abs/1704.04760) | Research reference | Accelerator organization and system context; it is not a starter RTL assignment or a performance target established for our draft. |
 | [MIT Eyeriss](https://eyeriss.mit.edu/) | Research reference | Dataflow and data-movement studies for accelerator design. |
 | [Stanford CS217 Hardware Accelerators for ML](https://cs217.stanford.edu/) | Course/reference | Public Winter 2026 course overview; C++/SystemC, HLS, and cloud-FPGA work need different tools from our RTL ASIC flow. Public GitHub templates are listed with snapshot limits in the [university directory](universities.md#stanford). |
@@ -122,7 +122,7 @@ These links and titles were collected from the [official OpenROAD video page](ht
 | [Timeloop/Accelergy exercises](https://github.com/Accelergy-Project/timeloop-accelergy-exercises) | Exercises/source | Guided mapping and modeling experiments. External software, not an existing MCP integration in this portfolio. |
 | [NeuroSim version hub](https://github.com/neurosim/NeuroSim) | Research source | CIM/device/circuit modeling reference. Select and record a branch/version and inspect its assumptions before using results. |
 
-**First exercise:** define exact signed integer dot-product behavior, accumulator width, and overflow semantics, then check a tiny software reference. Move to a 2×2 schedule for `tiny-tpu-systolic-array` or bit-serial accumulation for `cim-bit-serial-pe`. `neuro-cim-tile` requires separate digital and device-model validation. These three repositories are architecture drafts; the resources do not convert them into implemented designs.
+**First exercise** — [Compare serial and parallel INT4 arithmetic, then draw a 2×2 schedule](../courses/university-asic/03-accelerators.md). Both provide software models and a shared testbench. The student RTL remains open. The separate `neuro-cim-tile` proposal requires digital and device-model validation.
 
 ## Community discoveries and practical experience
 

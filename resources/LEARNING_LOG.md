@@ -2,15 +2,15 @@
 
 [Library index](README.md) · [Our ASIC path](../courses/university-asic/README.md)
 
-We learn together: explain one step, predict, implement/run, inspect, and record. Updated **2026-10-08**. This log tracks new course-driven work; previous runnable examples remain documented in [VERIFIED.md](../VERIFIED.md).
+Make a prediction, try the exercise by hand, inspect the output and record your findings. The table distinguishes the available teaching tools from completed student work. See [VERIFIED.md](../VERIFIED.md) for checks on the fixtures.
 
 ## Current sequence
 
 | Order | Exercise | Current state | Next evidence needed |
 |---|---|---|---|
-| 1 | GCD core → ASIC implementation | Initial specification written; no new RTL/flow run | Discuss arithmetic and handshake predictions, then build a reference and tests |
-| 2 | Dot-product accelerator | External lab selected; adaptation not implemented | Freeze arithmetic and SRAM interface requirements after GCD |
-| 3 | Processor | Public candidates collected; final ISA/source choice pending | Select compatible public starter and define instruction-level reference checks |
+| 1 | GCD core → ASIC implementation | [Model and bench available](../courses/university-asic/02-run-the-bench.md) | Predict arithmetic and backpressure, then write and test the first RTL |
+| 2 | Dot-product accelerator | [INT4 model and comparator checks](../courses/university-asic/03-accelerators.md) | Implement the register-backed pair before studying SRAM |
+| 3 | Processor | [RV32I subset model and program](../courses/university-asic/04-rv32.md) | Predict retirement trace and implement a first core |
 
 ## Other learning tracks
 
@@ -20,7 +20,7 @@ We learn together: explain one step, predict, implement/run, inspect, and record
 | FPGA | References collected | Choose a supported board; simulate before implementing |
 | Circuits/SPICE | References collected | Predict and simulate an RC transient |
 | Spiking/AER | References collected; existing Python LIF lesson available | Match the model's update convention before comparing RTL |
-| Systolic/CIM | References collected; architecture drafts remain drafts | Define signed arithmetic, then a small dot product |
+| Systolic/CIM | Forwarding and direct GEMM references available | Draw the 2×2 schedule and inspect active PEs before writing RTL |
 | GPU kernels/memory | References collected; existing GEMM/kernel lessons available | Correctness check, then one matched performance experiment |
 | CPU parallelism | References collected | Complete a serial/OpenMP reduction |
 | Attention/inference | References collected; project implementations remain planned | Build one correctness baseline |
@@ -43,6 +43,8 @@ Input/output contract and correctness reference:
 Tool versions, image tags/digests, hardware or PDK:
 Exact commands or MCP requests:
 Observed output and artifact paths:
+Manual first attempt and first divergent cycle:
+Separate agent-assisted change, tool calls and comparison:
 Difference from the prediction:
 Failure case and what detected it:
 Limits of the result:

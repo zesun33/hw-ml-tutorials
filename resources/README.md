@@ -54,9 +54,9 @@ Names and current scope come from the parent [project catalog](https://github.co
 | `resnet-tensorrt-bench` | Attention and inference; currently a roadmap |
 | `triton-flash-attention-lite` | Attention and inference; currently a roadmap |
 | `lif-spiking-core` | Spiking neurons and AER |
-| `cim-bit-serial-pe` | Systolic arrays and CIM; currently a draft |
+| `cim-bit-serial-pe` | [Signed INT4 dot-product exercise](../courses/university-asic/03-accelerators.md) |
 | `neuro-cim-tile` | Systolic arrays and CIM; currently a draft |
-| `tiny-tpu-systolic-array` | Systolic arrays and CIM; currently a draft |
+| `tiny-tpu-systolic-array` | [Signed 2×2 forwarding exercise](../courses/university-asic/03-accelerators.md) |
 | `hw-ml-tutorials` | All learning tracks; portfolio and teaching |
 | `rust-systems-track` | Rust systems; public curriculum metadata |
 
