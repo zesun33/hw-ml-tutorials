@@ -21,6 +21,8 @@ Learn hardware design through manual and MCP-assisted experiments.
 [Choose another project](https://github.com/zesun33/personal-projects/blob/main/GETTING_STARTED.md).
 <!-- END GENERATED PROJECT GUIDE -->
 
+For new setups, use Python 3.12 and Node.js 22. The reference models run on Python 3.9+. The MCP exercises need Node.js 20+ and npm. The Verilog simulator runs separately.
+
 Build small, inspectable results with the [zesun33 portfolio](https://github.com/zesun33/personal-projects). This is a separate learning project: the tool repositories keep their own code, releases, and Git histories.
 
 ## Courses and reference library
