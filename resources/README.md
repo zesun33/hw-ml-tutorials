@@ -2,7 +2,7 @@
 
 This library connects outside learning material to our own projects. Use it to choose an exercise, look up a concept, or find the original assignment behind an adapted tutorial. Source pages were researched on **2026-10-08**. Listings do not mean we have completed their labs or reproduced their results. Video titles and links were collected from publisher pages; videos have not all been watched, and every link inside their descriptions has not been checked.
 
-Our current sequence is [GCD → dot product → processor](../courses/university-asic/README.md), implemented together with explanation and prediction questions. The other tracks are references and candidate future exercises. The existing [eight lessons](../README.md#choose-your-first-result) remain the runnable starting points.
+Our current sequence is [GCD → dot product → processor](../courses/university-asic/README.md), implemented together with explanation and prediction questions. The other tracks are references and candidate future exercises. The existing [eight lessons](../README.md#reproduce-the-experiments) remain the runnable starting points.
 
 For a university-first view, open the [CMU, Stanford, MIT, Berkeley, and DTU directory](universities.md). It identifies public course repositories, archived material, campus-only services, and promising starting exercises. Public GitHub material is labeled by provenance; instructor/course starters are distinguished from independently posted solutions.
 

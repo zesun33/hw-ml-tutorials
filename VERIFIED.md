@@ -1,8 +1,8 @@
 # Executed validation
 
-## University ASIC exercises
+## ASIC monitor verification
 
-Checked on 2026-12-22 with Python 3.9, Podman and Icarus Verilog 12.0 in `ghcr.io/zesun33/verilog:v0.2.0`. Commands ran from clean temporary copies of the three local teaching checkouts. The [course guide](courses/university-asic/README.md) explains the required companion paths.
+Checked on 2026-12-22 with Python 3.9, Podman and Icarus Verilog 12.0 in `ghcr.io/zesun33/verilog:v0.2.0`. Commands ran from clean temporary copies of the three project checkouts. The [course guide](courses/university-asic/README.md) explains the required companion paths.
 
 | Command from the tutorial root | Observed scope |
 |---|---|
@@ -13,9 +13,9 @@ Checked on 2026-12-22 with Python 3.9, Podman and Icarus Verilog 12.0 in `ghcr.i
 | `../tiny-tpu-systolic-array/scripts/verify.sh --bench` | Direct multiplication and forwarding models agreed for 2×2, 4×4 and 8×8. The 2×2 monitor controls passed. |
 | `./scripts/lab.sh LAB --rtl` for each of `gcd serial parallel array rv32` | All five interface-only starters failed at the deliberate `STUDENT_RTL_PENDING` marker. |
 
-The monitor checks replay known values from a file. Their ages and stall counts describe test traffic. The learner still supplies the first functional RTL. No student hardware, proof, synthesis or physical implementation is claimed here.
+The monitor checks replay known values from a file. Their ages and stall counts describe test traffic. Functional RTL for those five interfaces, formal proofs, synthesis and physical implementation remain open.
 
-## Earlier tutorial examples
+## Event-counter and MCP experiments
 
 Executed locally on 2026-10-06. Commands below establish the stated scopes; exercises and variations not listed remain instructions to try, not claimed completed work. See VERSIONS.md for upstream revisions.
 
