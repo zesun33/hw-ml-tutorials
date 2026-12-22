@@ -37,7 +37,7 @@ Projects: `eda-docker-images`, `eda-devcontainer`, `gh-actions-for-hw`, plus pac
 
 ## Rust systems
 
-Project: `rust-systems-track`; its public files describe a curriculum while fundamentals remain private and later systems projects are planned.
+The [Rust design proposals](https://github.com/zesun33/personal-projects/tree/main/rust-systems-track) specify a quantized CPU matrix kernel and a reference model for spiking processor RTL.
 
 | Resource | Type | Purpose |
 |---|---|---|
@@ -58,6 +58,6 @@ Projects: `hw-ml-tutorials`, `hw-agent-tooling`, and the personal website outsid
 | [Our lesson template](../lessons/TEMPLATE.md) | Local template | Problem, prerequisites, commands, expected outcome, failure case, troubleshooting, and limitations. |
 | [Our verified examples](../VERIFIED.md) | Local evidence | Separate actual executed results from course links and future ideas. |
 
-**First exercise:** explain one project in a page containing purpose, intended user, input/output example, prerequisites, an actual result, and a concrete next task. Link its own repository documentation and the relevant shared tutorial. Public learning notes should distinguish a completed implementation, an experiment, a scaffold, and a draft architecture.
+**First exercise:** explain one project in a page containing purpose, intended user, input/output example, prerequisites, an actual result, and a concrete next task. Link its own repository documentation and the relevant shared tutorial. Publish the implementation status and the checks behind each result.
 
 Use primary docs for implementation details, university handouts for original learning goals, and GitHub sources for reproducible starting points. Videos and community discussions supplement those sources.

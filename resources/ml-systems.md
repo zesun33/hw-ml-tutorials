@@ -24,11 +24,11 @@ Projects: `cuda-gemm-optimization`, `cuda-memory-benchmark`, and `kernel-forge`.
 
 **Sequence:** [our GEMM lesson](../lessons/05-gemm.md) → [kernel-forge lesson](../lessons/06-kernel-forge.md) → memory-access exercise → optional external course task. For memory, compare contiguous and strided accesses while checking equal results and accounting for bytes moved. For GEMM, establish correctness against a reference, then compare naive/tiled/library execution under matching shape and precision.
 
-**Outputs:** correctness tolerances, shape/precision, GPU/software versions, warm-up and timed-run details, repeated samples, latency/throughput, and justified interpretation. `cuda-memory-benchmark` contains exercise scaffolding; implement its TODOs before reporting it as a finished benchmark. A modeled Roofline limit is separate from a measured speed.
+**Outputs:** correctness tolerances, shape/precision, GPU/software versions, warm-up and timed-run details, repeated samples, latency/throughput, and justified interpretation. The [RTX A5000 copy benchmark](https://github.com/zesun33/cuda-memory-benchmark/blob/main/results/2026-12-22-rtx-a5000/README.md) records 480 timing samples across 32 configurations. It reports logical bandwidth. Physical memory traffic requires hardware counters.
 
 ## CPU parallelism
 
-Project: `parallel-computing-lab`; a later bridge can support the Rust learning track.
+The [OpenMP checks](../lessons/08-next-experiments.md#2-check-openmp-synchronization) compare dependent loops and reductions with serial results. The proposed Rust GEMM project could use the same comparison method.
 
 | Resource | Type | Purpose and adaptation |
 |---|---|---|

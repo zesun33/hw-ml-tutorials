@@ -1,36 +1,56 @@
-# 8. Turn an exercise or proposal into a real experiment
+# 8. Extend a benchmark or validate a proposed design
 
-**Use case:** You see an interesting project but it is not implemented yet. **Result:** a first milestone with a precise input, expected output, check, and evidence boundary.
+Start with a reproducible result or an explicit interface contract. Identify one change, predict its effect and choose a check that could disprove the prediction.
 
-## 1. Choose according to what exists
+## 1. Choose a starting point
 
-| Project                                                                               | Current scope                                     | Good first task                                                                          |
-| ------------------------------------------------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| [parallel-computing-lab](https://github.com/zesun33/parallel-computing-lab)           | OpenMP exercises with commented parallel sections | Complete one parallel loop and check all output values                                   |
-| [cuda-memory-benchmark](https://github.com/zesun33/cuda-memory-benchmark)             | CUDA bandwidth exercise containing TODOs          | Implement a copy and compare every element before timing                                 |
-| [cim-bit-serial-pe](https://github.com/zesun33/cim-bit-serial-pe) | Signed INT4 reference and testbench | Predict the sign-plane contribution and implement the serial datapath |
-| [neuro-cim-tile](https://github.com/zesun33/neuro-cim-tile)                           | Tile/interface proposal                           | Check digital accumulation first; device modeling requires separate assumptions/evidence |
-| [tiny-tpu-systolic-array](https://github.com/zesun33/tiny-tpu-systolic-array) | GEMM and forwarding models, 2×2 bench | Trace the last active PE, then implement the 2×2 datapath |
-| [resnet-tensorrt-bench](https://github.com/zesun33/resnet-tensorrt-bench)             | Roadmap                                           | Define the reference model, input preprocessing, dataset, and accuracy metric            |
-| [triton-flash-attention-lite](https://github.com/zesun33/triton-flash-attention-lite) | Roadmap                                           | Define attention shapes, masking, dtype, and reference tolerances                        |
+| Project | Available work | Next experiment |
+|---|---|---|
+| [OpenMP](https://github.com/zesun33/parallel-computing-lab) | Checked dependent loops and reductions | Change the scheduling policy and compare with the serial result |
+| [CUDA memory bandwidth](https://github.com/zesun33/cuda-memory-benchmark) | 480 timings for 32 checked configurations | Compare source strides at fixed length and block size |
+| [Signed INT4](https://github.com/zesun33/cim-bit-serial-pe) | Parallel and bit-serial models with interface checks | Predict the sign-plane contribution and implement the serial datapath |
+| [Compute-in-memory tile](https://github.com/zesun33/neuro-cim-tile) | Tile and interface proposal | Check digital accumulation before adding device assumptions |
+| [Systolic array](https://github.com/zesun33/tiny-tpu-systolic-array) | Direct and forwarding models with a 2×2 testbench | Trace the last active processing element, then implement the 2×2 datapath |
+| [TensorRT inference](https://github.com/zesun33/resnet-tensorrt-bench) | Precision comparison proposal | Establish a reference model, preprocessing, dataset and accuracy metric |
+| [Tiled attention](https://github.com/zesun33/triton-flash-attention-lite) | Online softmax specification | Set input shapes, masking, precision and reference tolerances |
 
-## 2. Make the CPU exercise useful
+## 2. Check OpenMP synchronization
 
-Clone `parallel-computing-lab`, read `openmp/01_hello_parallel.cpp`, and run:
+From the `parallel-computing-lab` checkout, build the programs and compare one and four threads.
 
 ```bash
 make openmp
-OMP_NUM_THREADS=1 ./bin/omp_01_hello_parallel
-OMP_NUM_THREADS=4 ./bin/omp_01_hello_parallel
+for count in 1 4; do
+    OMP_NUM_THREADS=$count ./bin/omp_01_hello_parallel
+    OMP_NUM_THREADS=$count ./bin/omp_02_parallel_for
+done
+./bin/omp_03_reduction
 ```
 
-The initial parallel region is commented out. The unchanged exercise prints serial guidance; changing the environment does not complete it. Uncomment/complete the parallel region, rebuild, and compare thread IDs. Output order is nondeterministic; the exact ordering is not a correctness guarantee.
+The first program checks the number of participating threads. The printed order can vary. In the second program each output depends on two neighboring values, so the producer loop must finish before the consumer loop reads them. The program checks all 1,000,003 outputs.
 
-For a parallel loop, use input `[1, 2, 3, 4]` and write the serial expected values first. Verify every output for one and four threads before adding timers. Small inputs establish correctness; they do not necessarily demonstrate a performance gain.
+The third program compares an OpenMP reduction and a sum with an explicit barrier against the serial result. Both methods produced **14,996,580** with one, two and four threads. To study performance, time the same input under different schedules and report the serial and single-thread OpenMP baselines separately.
 
-## 3. Define a CUDA memory check
+## 3. Replay the bandwidth comparison
 
-For a copy exercise, choose seeded input of 1,025 elements to exercise the partial last block. Define `destination[i] == source[i]` for all elements and check out-of-bounds handling. Add allocation/error checks and CUDA-event timing only after the copied data passes. Report actual bytes, timing scope, device, and compiler. Coalescing ratios and peak-bandwidth percentages are outcomes to measure, not promised results.
+The CUDA kernel copies `source[i * stride]` into `destination[i]` and checks every output and a guard region before reporting timings. From the `cuda-memory-benchmark` checkout, use Python to reproduce the recorded medians without a GPU.
+
+```bash
+python3 - <<'PYTHON'
+import csv
+from statistics import median
+
+with open("results/2026-12-22-rtx-a5000/bandwidth.csv", newline="") as data:
+    rows = [row for row in csv.DictReader(data)
+            if row["elements"] == "4194307" and row["threads"] == "256"]
+for stride in ("1", "2", "4", "8"):
+    rates = [float(row["logical_GB_s"]) for row in rows if row["read_stride"] == stride]
+    assert len(rates) == 15
+    print(stride, round(median(rates), 2))
+PYTHON
+```
+
+The medians drop from **591.48 to 138.55 GB/s** between strides 1 and 8. The numerator counts one four-byte read and one four-byte write per element. Use hardware counters to determine how cache behavior and physical memory traffic change.
 
 ## 4. Work through a systolic reference by hand
 
@@ -50,4 +70,4 @@ Timing scope, if measured:
 Limitations and next task:
 ```
 
-Keep private learning solutions out of the public Rust basics track. Public architecture discussions and independent tutorial examples can be shared without exposing those private drills. Use [the portfolio guide](https://github.com/zesun33/personal-projects/blob/main/PROJECT_GUIDE.md) to check scope before planning an installation.
+Use [the portfolio guide](https://github.com/zesun33/personal-projects/blob/main/PROJECT_GUIDE.md) to find the source, validation steps and open work for each project.

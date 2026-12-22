@@ -53,7 +53,7 @@ Researched **2026-10-08**. There are public course-owned repositories as well as
 
 ## Berkeley, DTU, and EPFL
 
-| Institution/material | Sources | Role in our learning path |
+| Institution/material | Sources | Relevant engineering problem |
 |---|---|---|
 | Berkeley EECS151 ASIC | [GCD](https://eecs151.org/asic/lab2/docs/pg5-gcd-and-coprocessor/), [GCD chip](https://eecs151.org/asic/lab5/docs/pg1-lab/), [dot product](https://eecs151.org/asic/lab3/docs/pg7-dot-product/), [place and route](https://eecs151.org/asic/lab3/docs/pg8-dot-product-par/), [Spring 2026 source](https://github.com/EECS-151/asic-labs-sp26) | Selected arithmetic/ASIC progression. Commercial tools, padframe integration, and SRAM macros require explicit adaptation. |
 | Berkeley 151T | [151T Forge](https://github.com/ucb-eecs151tapeout/151t-forge) | Public processor/tapeout candidate; inspect Chisel/Sodor/Hammer setup before selecting stage 3. |

@@ -1,14 +1,14 @@
 # Courses and references for the portfolio
 
-This library connects outside learning material to our own projects. Use it to choose an exercise, look up a concept, or find the original assignment behind an adapted tutorial. Source pages were researched on **2026-10-08**. Listings do not mean we have completed their labs or reproduced their results. Video titles and links were collected from publisher pages; videos have not all been watched, and every link inside their descriptions has not been checked.
+This library links hardware and software projects to their technical references and the original assignments behind adapted examples. Source pages were researched on **2026-10-08**. Listings do not mean we have completed their labs or reproduced their results. Video titles and links were collected from publisher pages; videos have not all been watched, and every link inside their descriptions has not been checked.
 
-Our current sequence is [GCD → dot product → processor](../courses/university-asic/README.md), implemented together with explanation and prediction questions. The other tracks are references and candidate future exercises. The existing [eight lessons](../README.md#reproduce-the-experiments) remain the runnable starting points.
+Start with the [executed checks](../VERIFIED.md), the [ASIC interface specifications](../courses/university-asic/README.md) or the [eight walkthroughs](../README.md#reproduce-the-experiments).
 
 For a university-first view, open the [CMU, Stanford, MIT, Berkeley, and DTU directory](universities.md). It identifies public course repositories, archived material, campus-only services, and promising starting exercises. Public GitHub material is labeled by provenance; instructor/course starters are distinguished from independently posted solutions.
 
 ## Choose a subject
 
-| Track | Material | First exercise we can build | Prerequisites |
+| Track | Material | Example application | Prerequisites |
 |---|---|---|---|
 | RTL and verification | [Digital basics, simulation, formal](hardware.md#rtl-and-verification) | Counter/FIFO checks, including a deliberate failure | Binary arithmetic, clock/reset basics |
 | ASIC implementation and processors | [University labs and physical-design tools](hardware.md#asic-implementation-and-processors) | GCD core, then accelerator, then processor | Basic RTL and passing simulation |
@@ -26,7 +26,7 @@ For a university-first view, open the [CMU, Stanford, MIT, Berkeley, and DTU dir
 
 ## Every catalog entry has a route
 
-Names and current scope come from the parent [project catalog](https://github.com/zesun33/personal-projects/blob/main/projects.json). A route is a learning recommendation, not a claim that an external lab already works through that repository. Click the parent [project guide](https://github.com/zesun33/personal-projects/blob/main/PROJECT_GUIDE.md) for each project's own setup and docs.
+Names and current scope come from the parent [project catalog](https://github.com/zesun33/personal-projects/blob/main/projects.json). The links map related topics. External lab compatibility requires separate testing. Click the parent [project guide](https://github.com/zesun33/personal-projects/blob/main/PROJECT_GUIDE.md) for each project's own setup and docs.
 
 | Catalog entry | Main route |
 |---|---|
@@ -48,17 +48,17 @@ Names and current scope come from the parent [project catalog](https://github.co
 | `gh-actions-for-hw` | Containers, CI, releases, Git |
 | `kernel-forge` | GPU kernels and memory |
 | `agentic-asic` | ASIC implementation and processors |
-| `cuda-gemm-optimization` | GPU kernels and memory |
-| `cuda-memory-benchmark` | GPU kernels and memory |
-| `parallel-computing-lab` | CPU parallelism |
-| `resnet-tensorrt-bench` | Attention and inference; currently a roadmap |
-| `triton-flash-attention-lite` | Attention and inference; currently a roadmap |
+| `cuda-gemm-optimization` | [Five-kernel FP32 comparison](../lessons/05-gemm.md) |
+| `cuda-memory-benchmark` | [Source stride and logical bandwidth](../lessons/08-next-experiments.md#3-replay-the-bandwidth-comparison) |
+| `parallel-computing-lab` | [OpenMP synchronization and reduction checks](../lessons/08-next-experiments.md#2-check-openmp-synchronization) |
+| `resnet-tensorrt-bench` | TensorRT inference benchmark proposal |
+| `triton-flash-attention-lite` | Tiled attention benchmark proposal |
 | `lif-spiking-core` | Spiking neurons and AER |
-| `cim-bit-serial-pe` | [Signed INT4 dot-product exercise](../courses/university-asic/03-accelerators.md) |
-| `neuro-cim-tile` | Systolic arrays and CIM; currently a draft |
-| `tiny-tpu-systolic-array` | [Signed 2×2 forwarding exercise](../courses/university-asic/03-accelerators.md) |
-| `hw-ml-tutorials` | All learning tracks; portfolio and teaching |
-| `rust-systems-track` | Rust systems; public curriculum metadata |
+| `cim-bit-serial-pe` | [Signed INT4 models and monitors](../courses/university-asic/03-accelerators.md) |
+| `neuro-cim-tile` | Compute-in-memory tile proposal |
+| `tiny-tpu-systolic-array` | [Signed 2×2 forwarding model](../courses/university-asic/03-accelerators.md) |
+| `hw-ml-tutorials` | [Hardware verification experiments and fault coverage](../VERIFIED.md) |
+| `rust-systems-track` | [Quantized GEMM and LIF/AER design proposals](https://github.com/zesun33/personal-projects/tree/main/rust-systems-track) |
 
 The personal website is an additional presentation project outside these 29 catalog entries; its reference route is portfolio and teaching.
 
